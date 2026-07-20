@@ -1,0 +1,43 @@
+name: Deploy Miez-Miez UNO zu GitHub Pages 🐱
+
+# Aktiviert GitHub Pages automatisch beim ersten Lauf (enablement: true)
+# und veroeffentlicht die statische Seite (index.html im Wurzelverzeichnis).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Immer nur ein Deploy gleichzeitig
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Repo auschecken
+        uses: actions/checkout@v4
+
+      - name: Pages konfigurieren (und aktivieren)
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Seite als Artefakt hochladen
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Auf GitHub Pages deployen
+        id: deployment
+        uses: actions/deploy-pages@v4
