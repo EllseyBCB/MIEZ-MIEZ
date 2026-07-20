@@ -1,0 +1,227 @@
+/* =========================================================
+   styles.css  –  BASIS-DESIGN für Miez-Miez UNO
+   -----------------------------------------------------------
+   HINWEIS: Das ist nur ein funktionierendes Grund-Design,
+   damit man sofort spielen kann. DU gestaltest hier alles um!
+   Alle wichtigen Farben stehen als Variablen ganz oben.
+   Für Babykatzen-Bilder auf den Karten:  .card__art  nutzen
+   (z.B. ein <img> statt des Emoji – siehe app.js Kommentar).
+   ========================================================= */
+
+:root {
+  /* --- Die 4 UNO-/Fellfarben (frei änderbar) --- */
+  --cat-rot:   #e4572e;
+  --cat-gelb:  #f4c430;
+  --cat-gruen: #3fa34d;
+  --cat-blau:  #3a86ff;
+
+  /* --- Grundfarben der Oberfläche --- */
+  --bg:        #2b2140;
+  --bg-2:      #3a2d57;
+  --surface:   #ffffff;
+  --text:      #2a2440;
+  --text-soft: #6a6482;
+  --accent:    #ff6fae;   /* Katzen-Pink */
+  --accent-2:  #7c5cff;
+
+  --card-w: 68px;
+  --card-h: 100px;
+  --radius: 16px;
+  --shadow: 0 6px 18px rgba(0,0,0,.25);
+
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: radial-gradient(circle at 50% 0%, var(--bg-2), var(--bg));
+  color: var(--text);
+  overflow: hidden;
+  -webkit-user-select: none; user-select: none;
+}
+
+/* ===== Bildschirme ===== */
+.screen { display: none; position: fixed; inset: 0; }
+.screen.is-active { display: flex; flex-direction: column; }
+
+/* ---------- Ladebildschirm ---------- */
+#screen-loading { align-items: center; justify-content: center; }
+.loading-box { text-align: center; color: #fff; }
+.loading-cat { font-size: 80px; animation: bounce 1s infinite alternate ease-in-out; }
+.loading-title { font-size: 34px; margin: 8px 0 4px; }
+.loading-sub { color: #d9d2ee; margin: 0 0 18px; }
+.loading-bar { width: 220px; height: 12px; background: rgba(255,255,255,.2); border-radius: 999px; overflow: hidden; margin: 0 auto; }
+.loading-bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .15s; }
+@keyframes bounce { to { transform: translateY(-14px); } }
+
+/* ---------- Hauptmenü ---------- */
+#screen-home { align-items: center; justify-content: center; }
+.home-inner { text-align: center; color: #fff; width: min(92vw, 420px); }
+.home-logo { font-size: 72px; }
+.home-title { font-size: 40px; margin: 4px 0; }
+.home-tagline { color: #ddd6f3; margin: 0 0 28px; }
+.menu { display: flex; flex-direction: column; gap: 14px; }
+
+.menu-btn {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 20px; border: none; border-radius: var(--radius);
+  background: var(--surface); color: var(--text);
+  font-size: 18px; font-weight: 600; cursor: pointer;
+  box-shadow: var(--shadow); transition: transform .1s;
+}
+.menu-btn:active { transform: scale(.97); }
+.menu-btn--primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+.menu-btn__icon { font-size: 26px; }
+.menu-btn__text { flex: 1; text-align: left; }
+.home-footer { margin-top: 26px; color: #cfc7e8; font-size: 14px; }
+
+/* ---------- Setup ---------- */
+#screen-setup { align-items: center; justify-content: center; }
+.setup-inner { width: min(92vw, 440px); color: #fff; }
+.setup-title { text-align: center; margin-bottom: 22px; }
+.setup-group { margin-bottom: 22px; }
+.setup-label { margin: 0 0 10px; font-weight: 600; }
+.chip-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.chip {
+  padding: 10px 16px; border: 2px solid rgba(255,255,255,.3);
+  background: rgba(255,255,255,.08); color: #fff;
+  border-radius: 999px; cursor: pointer; font-size: 15px;
+}
+.chip.is-selected { background: var(--accent); border-color: var(--accent); }
+.text-input {
+  width: 100%; padding: 12px 14px; border-radius: 12px; border: none;
+  font-size: 16px; color: var(--text);
+}
+.setup-start { margin-top: 8px; justify-content: center; }
+.back-btn {
+  background: rgba(255,255,255,.12); color: #fff; border: none;
+  padding: 8px 14px; border-radius: 999px; cursor: pointer; margin-bottom: 16px;
+}
+
+/* ---------- Spieltisch ---------- */
+#screen-game { justify-content: space-between; }
+.game-topbar {
+  display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+  color: #fff;
+}
+.game-status { flex: 1; text-align: center; font-weight: 600; }
+.icon-btn {
+  background: rgba(255,255,255,.14); border: none; color: #fff;
+  width: 40px; height: 40px; border-radius: 50%; font-size: 18px; cursor: pointer;
+}
+
+.opponents { display: flex; justify-content: center; gap: 18px; padding: 6px; flex-wrap: wrap; }
+.opponent { text-align: center; color: #fff; padding: 8px 12px; border-radius: 14px; }
+.opponent.is-turn { background: rgba(255,255,255,.16); box-shadow: 0 0 0 2px var(--accent); }
+.opponent__avatar { font-size: 40px; }
+.opponent__name { font-size: 14px; font-weight: 600; }
+.opponent__cards { font-size: 13px; opacity: .9; }
+.opponent__count { font-weight: 700; }
+
+.table-center {
+  display: flex; align-items: center; justify-content: center; gap: 20px;
+  flex: 1;
+}
+.pile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.pile-label { color: #fff; font-size: 12px; opacity: .8; }
+.pile--draw { cursor: pointer; }
+.pile--draw:active { transform: scale(.96); }
+.center-info { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.color-indicator {
+  width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 26px; background: #fff; box-shadow: var(--shadow);
+}
+.color-indicator--rot   { background: var(--cat-rot); }
+.color-indicator--gelb  { background: var(--cat-gelb); }
+.color-indicator--gruen { background: var(--cat-gruen); }
+.color-indicator--blau  { background: var(--cat-blau); }
+.direction-indicator { font-size: 26px; color: #fff; }
+
+/* ---------- Karten ---------- */
+.card {
+  width: var(--card-w); height: var(--card-h);
+  border-radius: 12px; background: #fff; position: relative;
+  box-shadow: var(--shadow); flex: none; overflow: hidden;
+  border: 3px solid #fff;
+}
+.card--back {
+  background: repeating-linear-gradient(45deg, var(--accent-2), var(--accent-2) 8px, var(--accent) 8px, var(--accent) 16px);
+  display: grid; place-items: center;
+}
+.card--back .card__paw { font-size: 30px; }
+
+.card--rot   { background: var(--cat-rot); }
+.card--gelb  { background: var(--cat-gelb); }
+.card--gruen { background: var(--cat-gruen); }
+.card--blau  { background: var(--cat-blau); }
+.card--wild  { background: conic-gradient(var(--cat-rot), var(--cat-gelb), var(--cat-gruen), var(--cat-blau), var(--cat-rot)); }
+
+.card__art { position: absolute; inset: 0; display: grid; place-items: center; font-size: 40px; opacity: .35; }
+.card__center { position: absolute; inset: 0; display: grid; place-items: center; }
+.card__value { font-size: 34px; font-weight: 800; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,.35); }
+.card__symbol { font-size: 22px; font-weight: 800; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,.35); }
+.card__corner { position: absolute; font-size: 13px; font-weight: 800; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
+.card__corner--tl { top: 4px; left: 6px; }
+.card__corner--br { bottom: 4px; right: 6px; transform: rotate(180deg); }
+
+/* Handkarten */
+.hand {
+  display: flex; justify-content: center; gap: 6px; padding: 14px 10px 22px;
+  overflow-x: auto; min-height: 130px; align-items: flex-end;
+}
+.hand .card { transition: transform .12s; cursor: default; }
+.hand .card.is-playable { cursor: pointer; box-shadow: 0 0 0 3px var(--accent), var(--shadow); }
+.hand .card.is-playable:hover { transform: translateY(-14px); }
+.hand .card.is-disabled { opacity: .55; }
+.hand .card.is-just-drawn { animation: pop .4s; box-shadow: 0 0 0 3px #fff, var(--shadow); }
+@keyframes pop { 0% { transform: scale(.6); } 100% { transform: scale(1); } }
+
+/* Spieler-Leiste */
+.player-bar { display: flex; align-items: center; justify-content: center; gap: 14px; color: #fff; padding: 4px; }
+.player-name { font-weight: 700; }
+.player-count { font-size: 14px; opacity: .9; }
+.miau-btn {
+  padding: 8px 18px; border: none; border-radius: 999px; font-weight: 800;
+  background: #cfc7e8; color: #6a6482; cursor: not-allowed; font-size: 15px;
+}
+.miau-btn.is-ready { background: var(--accent); color: #fff; cursor: pointer; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { transform: scale(1.08); } }
+
+/* ---------- Overlays ---------- */
+.overlay {
+  display: none; position: fixed; inset: 0; z-index: 50;
+  background: rgba(20,14,35,.7); align-items: center; justify-content: center; padding: 20px;
+}
+.overlay.is-open { display: flex; }
+.overlay-box {
+  background: var(--surface); color: var(--text); border-radius: 22px;
+  padding: 26px; width: min(92vw, 420px); text-align: center; box-shadow: var(--shadow);
+}
+.overlay-box--scroll { max-height: 80vh; overflow-y: auto; text-align: left; }
+.overlay-title { margin: 0 0 16px; }
+.color-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 8px; }
+.color-choice {
+  padding: 18px; border: none; border-radius: 14px; font-size: 16px; font-weight: 700;
+  color: #fff; cursor: pointer; background: var(--c, #999);
+}
+.rules-text { line-height: 1.5; margin-bottom: 18px; }
+.rules-text ul { padding-left: 18px; }
+.rules-text li { margin: 6px 0; }
+.setting-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; font-weight: 600; }
+.gameover-cat { font-size: 72px; }
+.gameover-sub { color: var(--text-soft); margin: 6px 0 20px; }
+.overlay-box .menu-btn { margin-top: 10px; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 150px; transform: translateX(-50%) translateY(20px);
+  background: rgba(0,0,0,.82); color: #fff; padding: 12px 18px; border-radius: 999px;
+  font-size: 14px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 60; max-width: 90vw; text-align: center;
+}
+.toast.is-visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------- Größere Bildschirme ---------- */
+@media (min-width: 640px) {
+  :root { --card-w: 82px; --card-h: 120px; }
+}

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Miez-Miez UNO 🐱</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       MIEZ-MIEZ UNO  –  Struktur / Aufbau
+       Alles Anklickbare hat Katzenbezug.
+       Das Design (Farben, Bilder, Katzen-Grafiken) machst DU
+       selbst in css/styles.css  und  assets/katzen/.
+       Hier steht nur das funktionierende Grundgerüst.
+       ========================================================= -->
+
+  <!-- ===== 1) LADEBILDSCHIRM ===== -->
+  <section id="screen-loading" class="screen is-active">
+    <div class="loading-box">
+      <div class="loading-cat" id="loadingCat">🐱</div>
+      <h1 class="loading-title">Miez-Miez UNO</h1>
+      <p class="loading-sub">Die Kätzchen werden geweckt…</p>
+      <div class="loading-bar"><span id="loadingBarFill"></span></div>
+    </div>
+  </section>
+
+  <!-- ===== 2) HAUPTMENÜ / LOBBY ===== -->
+  <section id="screen-home" class="screen">
+    <div class="home-inner">
+      <header class="home-header">
+        <div class="home-logo">🐈</div>
+        <h1 class="home-title">Miez-Miez UNO</h1>
+        <p class="home-tagline">Das Kartenspiel mit ganz vielen Babykatzen</p>
+      </header>
+
+      <nav class="menu">
+        <!-- Alle Buttons haben Katzenbezug -->
+        <button class="menu-btn menu-btn--primary" data-action="start-vs-computer">
+          <span class="menu-btn__icon">🐱</span>
+          <span class="menu-btn__text">Gegen die Katzenbande</span>
+        </button>
+
+        <button class="menu-btn" data-action="show-rules">
+          <span class="menu-btn__icon">📜</span>
+          <span class="menu-btn__text">Katzen-Spielregeln</span>
+        </button>
+
+        <button class="menu-btn" data-action="show-settings">
+          <span class="menu-btn__icon">🧶</span>
+          <span class="menu-btn__text">Katzenkorb (Einstellungen)</span>
+        </button>
+      </nav>
+
+      <footer class="home-footer">
+        <span id="homeGreeting">Willkommen zurück, kleiner Stubentiger!</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ===== 3) SPIEL-EINRICHTUNG (Setup) ===== -->
+  <section id="screen-setup" class="screen">
+    <div class="setup-inner">
+      <button class="back-btn" data-action="back-home">🐾 Zurück</button>
+      <h2 class="setup-title">Wie viele Katzen spielen mit?</h2>
+
+      <div class="setup-group">
+        <p class="setup-label">Anzahl Computer-Kätzchen</p>
+        <div class="chip-row" id="opponentCountRow">
+          <button class="chip is-selected" data-opponents="1">1 Kätzchen</button>
+          <button class="chip" data-opponents="2">2 Kätzchen</button>
+          <button class="chip" data-opponents="3">3 Kätzchen</button>
+        </div>
+      </div>
+
+      <div class="setup-group">
+        <p class="setup-label">Wie schlau sind die Kätzchen?</p>
+        <div class="chip-row" id="difficultyRow">
+          <button class="chip" data-difficulty="easy">🐾 Verspielt</button>
+          <button class="chip is-selected" data-difficulty="normal">😼 Clever</button>
+          <button class="chip" data-difficulty="hard">🐯 Schlaufuchs-Katze</button>
+        </div>
+      </div>
+
+      <div class="setup-group">
+        <p class="setup-label">Dein Katzenname</p>
+        <input id="playerNameInput" class="text-input" type="text" maxlength="14"
+               placeholder="z.B. Minki" value="Du" />
+      </div>
+
+      <button class="menu-btn menu-btn--primary setup-start" data-action="begin-game">
+        <span class="menu-btn__icon">🐈</span>
+        <span class="menu-btn__text">Los geht's – Miau!</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== 4) SPIELTISCH ===== -->
+  <section id="screen-game" class="screen">
+    <div class="game-topbar">
+      <button class="icon-btn" data-action="pause" title="Pause">🐾</button>
+      <div class="game-status" id="gameStatus">Miau! Auf geht's.</div>
+      <button class="icon-btn" data-action="toggle-sound" id="soundBtn" title="Ton">🔊</button>
+    </div>
+
+    <!-- Gegner (Computer-Kätzchen) -->
+    <div class="opponents" id="opponentsArea"></div>
+
+    <!-- Mitte: Nachziehstapel + Ablage -->
+    <div class="table-center">
+      <div class="pile pile--draw" id="drawPile" data-action="draw-card" title="Karte ziehen">
+        <div class="card card--back">
+          <div class="card__paw">🐾</div>
+        </div>
+        <span class="pile-label">Ziehen</span>
+      </div>
+
+      <div class="center-info">
+        <div class="color-indicator" id="colorIndicator" title="Aktuelle Fellfarbe">🎨</div>
+        <div class="direction-indicator" id="directionIndicator" title="Spielrichtung">🔄</div>
+      </div>
+
+      <div class="pile pile--discard" id="discardPile">
+        <!-- oberste abgelegte Karte kommt hier rein -->
+        <span class="pile-label">Ablage</span>
+      </div>
+    </div>
+
+    <!-- Spielernamen / eigene Info -->
+    <div class="player-bar">
+      <span class="player-name" id="playerBarName">Du</span>
+      <button class="miau-btn" id="miauBtn" data-action="declare-uno" disabled>😺 MIAU!</button>
+      <span class="player-count" id="playerCardCount">7 Karten</span>
+    </div>
+
+    <!-- Eigene Handkarten -->
+    <div class="hand" id="playerHand"></div>
+  </section>
+
+  <!-- ===== OVERLAYS ===== -->
+
+  <!-- Fellfarbe wählen (Wild-Karte) -->
+  <div class="overlay" id="colorPicker">
+    <div class="overlay-box">
+      <h3 class="overlay-title">Welche Fellfarbe? 🐈</h3>
+      <div class="color-choices">
+        <button class="color-choice" data-color="rot" style="--c:var(--cat-rot)">🐈‍⬛ Rot</button>
+        <button class="color-choice" data-color="gelb" style="--c:var(--cat-gelb)">🐱 Gelb</button>
+        <button class="color-choice" data-color="gruen" style="--c:var(--cat-gruen)">🐈 Grün</button>
+        <button class="color-choice" data-color="blau" style="--c:var(--cat-blau)">😺 Blau</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Regeln -->
+  <div class="overlay" id="rulesOverlay">
+    <div class="overlay-box overlay-box--scroll">
+      <h3 class="overlay-title">So spielen Katzen UNO 🐾</h3>
+      <div class="rules-text">
+        <p><strong>Ziel:</strong> Wirf als Erste:r alle deine Kätzchen-Karten ab.</p>
+        <p><strong>Passt eine Karte?</strong> Sie darf abgelegt werden, wenn sie die
+           gleiche <em>Fellfarbe</em> oder das gleiche <em>Symbol/die gleiche Zahl</em>
+           wie die oberste Karte hat.</p>
+        <ul>
+          <li>🚫 <strong>Katzenpause</strong> – die nächste Katze muss aussetzen.</li>
+          <li>🔄 <strong>Richtungswechsel</strong> – die Spielrichtung dreht sich um.</li>
+          <li>🐟 <strong>+2 Leckerlis</strong> – nächste Katze zieht 2 & setzt aus.</li>
+          <li>🎨 <strong>Fellfarbe wählen</strong> – du bestimmst die nächste Farbe.</li>
+          <li>🐟🐟 <strong>+4 & Farbe</strong> – nächste Katze zieht 4 & setzt aus.</li>
+        </ul>
+        <p><strong>Miau!</strong> Wenn du nur noch <em>eine</em> Karte hast, drücke den
+           <em>MIAU!</em>-Knopf – sonst gibt es 2 Strafkarten. 😾</p>
+        <p>Keine passende Karte? Dann <strong>ziehst du eine</strong> vom Kratzbaum.</p>
+      </div>
+      <button class="menu-btn menu-btn--primary" data-action="close-overlay">Verstanden, miau!</button>
+    </div>
+  </div>
+
+  <!-- Einstellungen -->
+  <div class="overlay" id="settingsOverlay">
+    <div class="overlay-box">
+      <h3 class="overlay-title">Katzenkorb 🧶</h3>
+      <label class="setting-row">
+        <span>Katzen-Geräusche</span>
+        <input type="checkbox" id="soundToggle" checked />
+      </label>
+      <label class="setting-row">
+        <span>Schnelle Kätzchen (weniger Wartezeit)</span>
+        <input type="checkbox" id="fastToggle" />
+      </label>
+      <button class="menu-btn menu-btn--primary" data-action="close-overlay">Fertig</button>
+    </div>
+  </div>
+
+  <!-- Spielende -->
+  <div class="overlay" id="gameOverOverlay">
+    <div class="overlay-box">
+      <div class="gameover-cat" id="gameOverCat">😻</div>
+      <h3 class="overlay-title" id="gameOverTitle">Du hast gewonnen!</h3>
+      <p class="gameover-sub" id="gameOverSub"></p>
+      <button class="menu-btn menu-btn--primary" data-action="play-again">Nochmal spielen 🐾</button>
+      <button class="menu-btn" data-action="back-home">Zurück ins Menü</button>
+    </div>
+  </div>
+
+  <!-- Toast / kurze Meldungen -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/engine.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
